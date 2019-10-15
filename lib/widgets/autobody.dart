@@ -83,7 +83,7 @@ class _AutobodyState extends State<Autobody> {
 
   String selectedPartImagePath;
   int numberOfdamageLocations = 0;
-  int selectedDamageLocationNum = 0;
+ // int selectedDamageLocationNum = 0;
   //var listautoBodyParts = ListAutoBodayParts().listParts;
 
   String gradeBodypart = '_';
@@ -93,7 +93,13 @@ class _AutobodyState extends State<Autobody> {
   String damageType = 'Click Here';
 
   var listautoBodyParts = ListAutoBodayParts().listParts;
+  List listDamageType =  ListAutoBodayParts().damageType;
   GradeBDY selectedPart;
+  String chosenLocation ="";
+  String initialOfChosenDamageType  = "";
+   bool hideListView = false;
+   String dropdownValue ="*Not Specified";
+  double shrinkHeight = 0.0;
 
   void submitData(String val) {
     creditCardUnit = int.parse(unitController.text);
@@ -107,28 +113,37 @@ class _AutobodyState extends State<Autobody> {
       // String damageLetter  = damageTypesNcodes.keys.firstWhere(
       //         (k) => damageTypesNcodes[k] == damageType,
       //         orElse: () => null) ;
-      String damageLetter = 'P';
+      
 
-      selectedDamageLocationNum = int.parse(locationController.text);
+      //selectedDamageLocationNum = int.parse(locationController.text);
 
-      damageDescription = selectedDamageLocationNum.toString() +
-          damageLetter +
+      damageDescription = chosenLocation +
+          initialOfChosenDamageType +
           creditCardUnit.toString();
     });
   }
 
-  _imageAutoBodyPart(BuildContext context, int index) {
-    return RaisedButton(
-      child: Row(
-        children: <Widget>[
-          Image.asset(listautoBodyParts[index].imagePath),
-        ],
-      ),
-      onPressed: () {
-        selectedPart = listautoBodyParts[index];
-      },
-    );
+  void validateDamageLocation(String val){
+    setState(() {
+      //hideListView = true;
+      shrinkHeight = 190.0;
+    });
+   
+
   }
+
+  // _imageAutoBodyPart(BuildContext context, int index) {
+  //   return RaisedButton(
+  //     child: Row(
+  //       children: <Widget>[
+  //         Image.asset(listautoBodyParts[index].imagePath),
+  //       ],
+  //     ),
+  //     onPressed: () {
+  //       selectedPart = listautoBodyParts[index];
+  //     },
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -141,40 +156,84 @@ class _AutobodyState extends State<Autobody> {
         ),
         body: Builder(builder: (BuildContext context) {
           return Container(
-            width: MediaQuery.of(context).size.width,
+            width: MediaQuery.of(context).size.width-10.0,
             child: Column(
               children: <Widget>[
                 Container(
                   child: Text('Damage Location'),
                 ),
-                Row(
-                  children: <Widget>[
+
+                Offstage(
+                      offstage: false,
+                      child: Row(
+                  children: <Widget>[ 
+                    
                     SizedBox(
-                      height: 500,
-                      width: 400,
+                      height: 400 -shrinkHeight,
+                      width: MediaQuery.of(context).size.width - 15.0,
                       child: ListView.builder(
                         itemCount: listautoBodyParts.length,
 
                         //shrinkWrap: true,
                         itemBuilder: (context, index) {
-                          return RaisedButton(
-                            child: Container(
-                              height: 400,
-                              width: 400,
-                              padding: EdgeInsets.all(4),
-                              child: Image.asset(
-                                  listautoBodyParts[index].imagePath,
-                                  fit: BoxFit.fill),
-                            ),
-                            onPressed: () {
-                              selectedPart = listautoBodyParts[index];
-                            },
+                          return Column(
+                            children: <Widget>[
+                              Row(
+                                children: <Widget>[ 
+                                SizedBox(
+                                  height:  400 - shrinkHeight,
+                                  width: 90,
+                                  child: new ListView.builder(
+                                      itemCount: listautoBodyParts[index].numberOfdamageLocations.length,
+                                      itemBuilder: (BuildContext context, int index2) {
+                                        return new Column(
+                                          children: <Widget>[
+                        
+                                          RaisedButton(
+                                             child: Container(
+                                                height: 15.0,
+                                                width: 10.0,
+                                               child: Text(listautoBodyParts[index].numberOfdamageLocations[index2].toString())),
+                                             onPressed: (){
+                                               chosenLocation = listautoBodyParts[index].numberOfdamageLocations[index2].toString();
+                                               validateDamageLocation('0');
+
+                                             },
+                                            ),
+                                            new Divider(height: 4.0),
+                                          ],
+                                        );
+                                      },
+                                    ),
+                                ),
+                                
+                                  RaisedButton(
+                                    child: Container(
+                                      height: 400 - shrinkHeight,
+                                     width: MediaQuery.of(context).size.width - 138.0,
+                                     color: Colors.blue,
+                                      padding: EdgeInsets.all(4),
+                                      child: Image.asset(
+                                          listautoBodyParts[index].imagePath,
+                                          fit: BoxFit.fill),
+                                    ),
+                                    onPressed: () {
+                                      selectedPart = listautoBodyParts[index];
+                                    },
+                                  ),
+                                  
+                                ],
+                              ), new Divider(height: 10.0),
+                            ],
                           );
                         },
                       ),
                     ),
                   ],
                 ),
+                     ),
+
+                
                 Row(
                   children: <Widget>[
                     Text('Location'),
@@ -183,18 +242,55 @@ class _AutobodyState extends State<Autobody> {
                     ),
                     Container(
                       width: 100,
-                      child: TextField(
-                        controller: locationController,
-                        onSubmitted: submitData,
-                        keyboardType: TextInputType.number,
-                        decoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: 'Enter number'),
-                      
-                      ),
+                      child: Text(chosenLocation),
                     ),
                   ],
                 ),
+               
+                 Row(
+                  children: <Widget>[
+                    Text('Damage Type'),
+                    Container(
+                      width: 4,
+                    ),
+                    Container(
+                      width: 200,
+                      child: Center(
+                          child: DropdownButton<String>(
+                            value: dropdownValue,
+                            icon: Icon(Icons.arrow_downward),
+                            iconSize: 24,
+                            elevation: 16,
+                            style: TextStyle(
+                              color: Colors.deepPurple
+                            ),
+                            underline: Container(
+                              height: 2,
+                              color: Colors.deepPurpleAccent,
+                            ),
+                            onChanged: (String newValue) {
+                              setState(() {
+                                dropdownValue = newValue;
+                               initialOfChosenDamageType = dropdownValue[0]; 
+                              });
+                            },
+                            items:['Burn','Crease','Dent','Bent','Finish','Gouge','Hail',
+                                  'Rip_Crack','Buckle','Lip','Parking Lot Dings','Rust on Surface',
+                                    'Scratch-Surface Only','Paint Problem','*Not Specified',]
+                              .map<DropdownMenuItem<String>>((String value) {
+                    
+                                return DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(value),
+                                );
+                              })
+                              .toList(),
+                          ),
+                        ),
+                    ),
+                  ],
+                ),
+
                 Row(
                   children: <Widget>[
                     Text('Damage Unit'),
@@ -202,7 +298,7 @@ class _AutobodyState extends State<Autobody> {
                       width: 4,
                     ),
                     Container(
-                      width: 100,
+                      width: 200,
                       child: TextField(
                         controller: unitController,
                         onSubmitted: submitData,
@@ -215,7 +311,9 @@ class _AutobodyState extends State<Autobody> {
                     ),
                   ],
                 ),
+
                 Container(
+                  
                   child: Column(
                     children: <Widget>[
                       Row(
@@ -236,6 +334,8 @@ class _AutobodyState extends State<Autobody> {
               ],
             ),
           );
-        }));
+        }
+        )
+        );
   }
 }

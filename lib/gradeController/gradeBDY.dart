@@ -3,7 +3,7 @@ class GradeBDY {
   String partName;
   String grade;
   int creditCardUnit;
-  int numberOfdamageLocations;
+  var numberOfdamageLocations;
   String damageDescription;
   String damageCode;
 

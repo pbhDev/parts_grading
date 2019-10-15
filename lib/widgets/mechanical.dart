@@ -70,7 +70,7 @@ class _MechanicalState extends State<Mechanical> {
         //GradedPartsList(newGradedList),
 
         Container(
-     height: 500,
+     height:480,
         child: ListView.builder(
           itemBuilder: (ctx, index) {
             return Card(
