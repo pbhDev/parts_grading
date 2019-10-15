@@ -132,18 +132,7 @@ class _AutobodyState extends State<Autobody> {
 
   }
 
-  // _imageAutoBodyPart(BuildContext context, int index) {
-  //   return RaisedButton(
-  //     child: Row(
-  //       children: <Widget>[
-  //         Image.asset(listautoBodyParts[index].imagePath),
-  //       ],
-  //     ),
-  //     onPressed: () {
-  //       selectedPart = listautoBodyParts[index];
-  //     },
-  //   );
-  // }
+
 
   @override
   Widget build(BuildContext context) {
