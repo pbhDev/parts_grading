@@ -60,7 +60,7 @@ class MyAppState extends StatelessWidget {
                 color: Colors.amber,
                 onPressed: () {
                   Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => Misc()));
+                      context, MaterialPageRoute(builder: (context) => PartCodes()));
                 },
                 child: Text('PART CODES'),
               ),
