@@ -139,193 +139,331 @@ class _AutobodyState extends State<Autobody> {
     // var listautoBodyParts = buildListAutoBodyPart(imgFilesName);
     //BoxConstraints constraints;
 
+    var myAppBar = new AppBar(
+      title: new Text('AutoBody Parts'),
+    );
+
     return new Scaffold(
-        appBar: new AppBar(
-          title: new Text('AutoBody Parts'),
-        ),
-      
-        body: Builder(builder: (BuildContext context) {
-          return Container(
-            width: MediaQuery.of(context).size.width-10.0,
-            child: Column(
-              children: <Widget>[
-                Container(
-                  child: Text('Damage Location'),
-                ),
+      appBar: myAppBar,
 
-                Offstage(
-                      offstage: false,
-                      child: Row(
-                  children: <Widget>[ 
-                    
-                    SizedBox(
-                      height: 400 -shrinkHeight,
-                      width: MediaQuery.of(context).size.width - 15.0,
-                      child: ListView.builder(
-                        itemCount: listautoBodyParts.length,
+      body: Builder(builder: (BuildContext context) {
+        return Container(
+           //height: MediaQuery.of(context).size.height*0.7,
+            width: MediaQuery
+                .of(context)
+                .size
+                .width - 10.0,
 
-                        //shrinkWrap: true,
-                        itemBuilder: (context, index) {
-                          return Column(
+            /////
+
+
+            child: OrientationBuilder(
+              builder: (context, orientation) {
+                return GridView.count(
+                  crossAxisCount: orientation == Orientation.landscape ? 2 : 1,
+                  shrinkWrap: true,
+                  crossAxisSpacing: 10.0,
+                  mainAxisSpacing: 10.0,
+                  childAspectRatio: orientation == Orientation.landscape
+                      ? MediaQuery.of(context).size.aspectRatio*0.64
+                      : MediaQuery.of(context).size.aspectRatio * 2.3,
+                  children: <Widget>[
+                    Container(
+                      //offstage: false,
+                        height: orientation == Orientation.landscape ? ((MediaQuery
+                            .of(context)
+                            .size
+                            .height - myAppBar.preferredSize.height)) : ((MediaQuery
+                            .of(context)
+                            .size
+                            .height - myAppBar.preferredSize.height-80)/2),
+
+
+                        child:
+                        Container(
+                          height: orientation == Orientation.landscape ? ((MediaQuery
+                              .of(context)
+                              .size
+                              .height - myAppBar.preferredSize.height)) : ((MediaQuery
+                              .of(context)
+                              .size
+                              .height - myAppBar.preferredSize.height-90)/2),
+
+                          child: Column(
                             children: <Widget>[
+                              Container(
+                                child: Text('Damage Location'),
+                              ),
                               Row(
-                                children: <Widget>[ 
-                                SizedBox(
-                                  height:  400 - shrinkHeight,
-                                  width: 90,
-                                  child: new ListView.builder(
-                                      itemCount: listautoBodyParts[index].numberOfdamageLocations.length,
-                                      itemBuilder: (BuildContext context, int index2) {
-                                        return new Column(
-                                          children: <Widget>[
-                        
-                                          RaisedButton(
-                                             child: Container(
-                                                height: 15.0,
-                                                width: 10.0,
-                                               child: Text(listautoBodyParts[index].numberOfdamageLocations[index2].toString())),
-                                             onPressed: (){
-                                               chosenLocation = listautoBodyParts[index].numberOfdamageLocations[index2].toString();
-                                               validateDamageLocation('0');
+                                children: <Widget>[
 
-                                             },
+                                  Container(
+                                    height: orientation == Orientation.landscape ? ((MediaQuery
+                                        .of(context)
+                                        .size
+                                        .height - myAppBar.preferredSize.height)-60) : ((MediaQuery
+                                        .of(context)
+                                        .size
+                                        .height - myAppBar.preferredSize.height-90)/2),
+
+
+                                    width: orientation == Orientation.landscape ? (MediaQuery
+                                        .of(context)
+                                        .size
+                                        .width - 20.0)/2 :MediaQuery
+                                        .of(context)
+                                        .size
+                                        .width - 15.0,
+                                    child: ListView.builder(
+                                      itemCount: listautoBodyParts.length,
+
+                                      //shrinkWrap: true,
+                                      itemBuilder: (context, index) {
+                                        return Column(
+                                          children: <Widget>[
+                                            Row(
+                                              children: <Widget>[
+                                                Flexible(
+                                                  flex:1,
+                                                  child: Container(
+                                                    height: orientation == Orientation.landscape ? ((MediaQuery
+                                                        .of(context)
+                                                        .size
+                                                        .height - myAppBar.preferredSize.height)-70) : ((MediaQuery
+                                                        .of(context)
+                                                        .size
+                                                        .height - myAppBar.preferredSize.height-90)/2),
+                                                    // height:400,
+                                                    width: 90,
+                                                    child: new ListView.builder(
+                                                      itemCount: listautoBodyParts[index]
+                                                          .numberOfdamageLocations.length,
+                                                      itemBuilder: (
+                                                          BuildContext context,
+                                                          int index2) {
+                                                        return new Column(
+                                                          children: <Widget>[
+
+                                                            RaisedButton(
+                                                              child: Container(
+                                                                  height: 15.0,
+                                                                  width: 10.0,
+                                                                  child: Text(
+                                                                      listautoBodyParts[index]
+                                                                          .numberOfdamageLocations[index2]
+                                                                          .toString())),
+                                                              onPressed: () {
+                                                                chosenLocation =
+                                                                    listautoBodyParts[index]
+                                                                        .numberOfdamageLocations[index2]
+                                                                        .toString();
+                                                                validateDamageLocation(
+                                                                    '0');
+                                                              },
+                                                            ),
+                                                            new Divider(height: 4.0),
+                                                          ],
+                                                        );
+                                                      },
+                                                    ),
+                                                  ),
+                                                ),
+                                                Flexible(
+                                                  flex:4,
+                                                  child:  RaisedButton(
+                                                    child: Container(
+                                                      //height: 400 - shrinkHeight,
+                                                      height: orientation == Orientation.landscape ? ((MediaQuery
+                                                          .of(context)
+                                                          .size
+                                                          .height - myAppBar.preferredSize.height)-70) : ((MediaQuery
+                                                          .of(context)
+                                                          .size
+                                                          .height - myAppBar.preferredSize.height-90)/2),
+                                                      width: MediaQuery
+                                                          .of(context)
+                                                          .size
+                                                          .width - 138.0,
+                                                      color: Colors.blue,
+                                                      padding: EdgeInsets.all(4),
+                                                      child: Image.asset(
+                                                          listautoBodyParts[index]
+                                                              .imagePath,
+                                                          fit: BoxFit.fill),
+                                                    ),
+                                                    onPressed: () {
+                                                      selectedPart =
+                                                      listautoBodyParts[index];
+                                                    },
+                                                  ),
+                                                )
+
+
+
+                                              ],
                                             ),
-                                            new Divider(height: 4.0),
+                                            new Divider(height: 10.0),
                                           ],
                                         );
                                       },
                                     ),
-                                ),
-                                
-                                  RaisedButton(
-                                    child: Container(
-                                      height: 400 - shrinkHeight,
-                                     width: MediaQuery.of(context).size.width - 138.0,
-                                     color: Colors.blue,
-                                      padding: EdgeInsets.all(4),
-                                      child: Image.asset(
-                                          listautoBodyParts[index].imagePath,
-                                          fit: BoxFit.fill),
-                                    ),
-                                    onPressed: () {
-                                      selectedPart = listautoBodyParts[index];
-                                    },
                                   ),
-                                  
                                 ],
-                              ), new Divider(height: 10.0),
+                              ),
                             ],
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                     ),
+                          ) ,
+                        )
 
-                
-                Row(
-                  children: <Widget>[
-                    Text('Location'),
+
+                    ) ,
                     Container(
-                      width: 4,
-                    ),
-                    Container(
-                      width: 100,
-                      child: Text(chosenLocation),
-                    ),
-                  ],
-                ),
-               
-                 Row(
-                  children: <Widget>[
-                    Text('Damage Type'),
-                    Container(
-                      width: 4,
-                    ),
-                    Container(
-                      width: 200,
-                      child: Center(
-                          child: DropdownButton<String>(
-                            value: dropdownValue,
-                            icon: Icon(Icons.arrow_downward),
-                            iconSize: 24,
-                            elevation: 16,
-                            style: TextStyle(
-                              color: Colors.deepPurple
-                            ),
-                            underline: Container(
-                              height: 2,
-                              color: Colors.deepPurpleAccent,
-                            ),
-                            onChanged: (String newValue) {
-                              setState(() {
-                                dropdownValue = newValue;
-                               initialOfChosenDamageType = dropdownValue[0]; 
-                              });
-                            },
-                            items:['Burn','Crease','Dent','Bent','Finish','Gouge','Hail',
-                                  'Rip_Crack','Buckle','Lip','Parking Lot Dings','Rust on Surface',
-                                    'Scratch-Surface Only','Paint Problem','*Not Specified',]
-                              .map<DropdownMenuItem<String>>((String value) {
-                    
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
-                                );
-                              })
-                              .toList(),
+//                      height: ((MediaQuery
+//                          .of(context)
+//                          .size
+//                          .height - myAppBar.preferredSize.height-24)/2),
+                      child: Column(
+                        children: <Widget>[
+                          Flexible(
+                            fit:FlexFit.tight ,
+                            flex:1,
+                            child: Row(
+                              children: <Widget>[
+                                Text('Location'),
+                                Container(
+                                  width: 4,
+                                ),
+                                Container(
+                                  width: 100,
+                                  child: Text(chosenLocation),
+                                ),
+                              ],
+                            ) ,
                           ),
-                        ),
-                    ),
-                  ],
-                ),
 
-                Row(
-                  children: <Widget>[
-                    Text('Damage Unit'),
-                    Container(
-                      width: 4,
-                    ),
-                    Container(
-                      width: 200,
-                      child: TextField(
-                        controller: unitController,
-                        onSubmitted: submitData,
-                        keyboardType: TextInputType.number,
-                        decoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: 'Enter number'),
-                      
-                      ),
-                    ),
-                  ],
-                ),
+                          Flexible(
+                            flex:1,
+                            child: Row(
+                              children: <Widget>[
+                                Text('Damage Type'),
+                                Container(
+                                  width: 4,
+                                ),
+                                Container(
+                                  width: 200,
+                                  height:40.0,
+                                  child: Center(
+                                    child: DropdownButton<String>(
+                                      value: dropdownValue,
+                                      icon: Icon(Icons.arrow_downward),
+                                      iconSize: 24,
+                                      elevation: 16,
+                                      style: TextStyle(
+                                          color: Colors.deepPurple
+                                      ),
+                                      underline: Container(
+                                        height: 2,
+                                        color: Colors.deepPurpleAccent,
+                                      ),
+                                      onChanged: (String newValue) {
+                                        setState(() {
+                                          dropdownValue = newValue;
+                                          initialOfChosenDamageType =
+                                          dropdownValue[0]; //first character of the string
+                                        });
+                                      },
+                                      items: [
+                                        'Burn',
+                                        'Crease',
+                                        'Dent',
+                                        'Bent',
+                                        'Finish',
+                                        'Gouge',
+                                        'Hail',
+                                        'Rip_Crack',
+                                        'Buckle',
+                                        'Lip',
+                                        'Parking Lot Dings',
+                                        'Rust on Surface',
+                                        'Scratch-Surface Only',
+                                        'Paint Problem',
+                                        '*Not Specified',
+                                      ]
+                                          .map<DropdownMenuItem<String>>((
+                                          String value) {
+                                        return DropdownMenuItem<String>(
+                                          value: value,
+                                          child: Text(value),
+                                        );
+                                      })
+                                          .toList(),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Flexible(
+                            flex:1,
+                            child:  Row(
+                              children: <Widget>[
+                                Text('Damage Unit'),
+                                Container(
+                                  width: 4,
+                                ),
+                                Container(
+                                  width: 200,
+                                  child: TextField(
+                                    controller: unitController,
+                                    onSubmitted: submitData,
+                                    keyboardType: TextInputType.number,
+                                    decoration: InputDecoration(
+                                        border: InputBorder.none,
+                                        hintText: 'Enter number'),
 
-                Container(
-                  
-                  child: Column(
-                    children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          Text('Grade: '),
-                          Text(gradeBodypart),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          Flexible(
+                            flex: 2,
+                            child:   Container(
+                              // height:16.0,
+
+                              child: Column(
+                                children: <Widget>[
+                                  Row(
+                                    children: <Widget>[
+                                      Text('Grade: '),
+                                      Text(gradeBodypart),
+                                    ],
+                                  ),
+                                  Row(
+                                    children: <Widget>[
+                                      Text('Damage Description: '),
+                                      Text(damageDescription),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ) ,
+                          ),
+
+
+
+
                         ],
                       ),
-                      Row(
-                        children: <Widget>[
-                          Text('Damage Description: '),
-                          Text(damageDescription),
-                        ],
-                      )
-                    ],
-                  ),
-                )
-              ],
+                    ),
+
+
+                  ],
+                );
+              },
             ),
-          );
-        }
-        )
         );
+      }),);
   }
-}
+  }
+
