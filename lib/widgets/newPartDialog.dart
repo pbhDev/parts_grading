@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class NewPartDialog extends StatefulWidget {
   final Function gradingProcessor;
- 
+
   //const NewPartDialog({Key key,this.gradingProcessor}): super(key:key);
   NewPartDialog(this.gradingProcessor);
 
@@ -11,17 +11,16 @@ class NewPartDialog extends StatefulWidget {
 }
 
 class _NewPartDialogState extends State<NewPartDialog> {
-
-  
   _NewPartDialogState(gradingProcessor);
+
   final yearController = TextEditingController();
 
   final mileageController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-     return Container();
-     //Card(
+    return Container();
+    //Card(
     //   child: Container(
     //     padding: EdgeInsets.all(10),
     //     child: Column(
