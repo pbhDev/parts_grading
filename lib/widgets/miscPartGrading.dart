@@ -516,7 +516,7 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
                             width: deviceWidth / (1 / 3),
                             child: const Align(
                               alignment: Alignment.center,
-                              child: Text('Reset'),
+                              child: Text('RESET'),
                             ),
                           ),
                           onPressed: () {
