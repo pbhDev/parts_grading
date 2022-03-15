@@ -38,6 +38,7 @@ dependencies:
   shared_preferences: ^2.0.12
   group_button: ^4.1.0
   scrollable_positioned_list: ^0.2.3
+  url_launcher: ^6.0.20
 
 
 dev_dependencies:

@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:parts_grading/gradeController/gradeBDY.dart';
+import 'package:parts_grading/models/autoBodyPart.dart';
 
-import 'package:parts_grading/gradeController/listAutoBodyParts.dart';
+import 'package:parts_grading/models/partsAll.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
-import 'autobodyFull.dart';
+import 'autoBodyFull.dart';
 
-class Autobody extends StatefulWidget {
-  Autobody({Key? key, this.selectedPartCode, this.index}) : super(key: key);
-  String? selectedPartCode;
-  int? index;
+class AutoBody extends StatefulWidget {
+  const AutoBody({Key? key, this.selectedPartCode, this.index})
+      : super(key: key);
+  final String? selectedPartCode;
+  final int? index;
 
   @override
-  _AutobodyState createState() => _AutobodyState();
+  _AutoBodyState createState() => _AutoBodyState();
 }
 
-class _AutobodyState extends State<Autobody> {
+class _AutoBodyState extends State<AutoBody> {
   var unitController = TextEditingController();
   final locationController = TextEditingController();
   final itemController = ItemScrollController();
@@ -37,15 +38,15 @@ class _AutobodyState extends State<Autobody> {
 
   void scrollToSelectedPart(String selectedPart) {
     int _index = -1;
-    for (int i = 0; i < listautoBodyParts.length; i++) {
-      if (listautoBodyParts[i].partCode == selectedPart) {
+    for (int i = 0; i < listAutoBodyParts.length; i++) {
+      if (listAutoBodyParts[i].partCode == selectedPart) {
         _index = i;
         break;
       }
     }
     if (_index != -1) {
       itemController.scrollTo(
-          index: _index, duration: const Duration(microseconds: 100));
+          index: _index, duration: const Duration(milliseconds: 1000));
     } else {
       _index = 0; //show the first image if no match
       _mySnackBar(context);
@@ -71,86 +72,23 @@ class _AutobodyState extends State<Autobody> {
         )));
   }
 
-  final damageTypesNcodes = {
-    'B': 'Burn',
-    'C': 'Crease',
-    'D': 'Dent',
-    'E': 'Bent',
-    'F': 'Finish',
-    'G': 'Gouge',
-    'H': 'Hail',
-    'J': 'Rip/Crack',
-    'K': 'Buckle',
-    'L': 'Lip',
-    'P': 'Parking Lot Dings',
-    'R': 'Rust on Surface',
-    'S': 'Scratch-Surface Only',
-    'T': 'Paint Problem',
-    '*': 'Not Specified',
-  };
-
-  final damageTypes = [
-    'Burn',
-    'Crease',
-    'Dent',
-    'Bent',
-    'Finish',
-    'Gouge',
-    'Hail',
-    'Rip/Crack',
-    'Buckle',
-    'Lip',
-    'Parking Lot Dings',
-    'Rust on Surface',
-    'Scratch-Surface Only',
-    'Paint Problem',
-    'Not Specified',
-  ];
-
-  final imgFilesName = [
-    'front_clip',
-    'radiator_support_cut',
-    'grille1',
-    'grille2',
-    'front_bumper_header',
-    'rear_bumper_end_panel',
-    'hood',
-    'fender',
-    'front_door',
-    'back_door',
-    'rear_door',
-    'rear_split_door',
-    '2_dr_quarter',
-    '4_dr_quarter',
-    'suv_quarter_panel_2_dr',
-    'suv_quarter_panel_4_dr',
-    'pickup_truck_bedside',
-    'pickup_truck_bed',
-    'tailgate',
-    'roof',
-    'deck_lid',
-    'hatch',
-    'tailgate_2',
-    'dashboard',
-    'wheel_wheel_cover'
-  ];
-
   String currentImage = "";
 
   String selectedPartImagePath = "";
-  int numberOfdamageLocations = 0;
+  int numberOfDamageLocations = 0;
   // int selectedDamageLocationNum = 0;
   //var listautoBodyParts = ListAutoBodayParts().listParts;
 
-  String gradeBodypart = '_';
+  String gradeBodyPart = '_';
   String damageDescription = '_';
   int creditCardUnit = 0;
   String selectedPartName = 'Click Here';
   String damageType = 'Click Here';
 
-  var listautoBodyParts = ListAutoBodayParts().listParts;
-  List listDamageType = ListAutoBodayParts().damageType;
-  GradeBDY? selectedPart;
+  var listAutoBodyParts = PartsAll().damageLocationImages;
+
+  var listDamageType = PartsAll().listDamageType;
+  AutoBodyPart? selectedPart;
   String chosenLocation = "?";
   String chosenPart = "?";
   String initialOfChosenDamageType = "";
@@ -163,7 +101,7 @@ class _AutobodyState extends State<Autobody> {
       //creditCardUnit = 0;
       setState(() {
         unitController.clear();
-        gradeBodypart = '';
+        gradeBodyPart = '';
         damageDescription = '';
       });
       return;
@@ -172,9 +110,9 @@ class _AutobodyState extends State<Autobody> {
     }
     setState(() {
       if (dropdownValue != "*Not Specified" && chosenLocation != "?") {
-        if (creditCardUnit >= 1) gradeBodypart = 'A';
-        if (creditCardUnit > 1 && creditCardUnit < 2) gradeBodypart = 'B';
-        if (creditCardUnit > 2) gradeBodypart = 'C';
+        if (creditCardUnit >= 1) gradeBodyPart = 'A';
+        if (creditCardUnit > 1 && creditCardUnit < 2) gradeBodyPart = 'B';
+        if (creditCardUnit > 2) gradeBodyPart = 'C';
         // String damageLetter  = damageTypesNcodes.keys.firstWhere(
         //         (k) => damageTypesNcodes[k] == damageType,
         //         orElse: () => null) ;
@@ -199,7 +137,7 @@ class _AutobodyState extends State<Autobody> {
         context,
         // Create the SelectionScreen in the next step.
         MaterialPageRoute(
-            builder: (context) => AutobodyFull(
+            builder: (context) => AutoBodyFull(
                   selectedPart: selectedPart?.partName,
                   index: index,
                 )),
@@ -215,7 +153,7 @@ class _AutobodyState extends State<Autobody> {
     dropdownValue = '*Not Specified';
     creditCardUnit = 0;
     unitController.clear();
-    gradeBodypart = '';
+    gradeBodyPart = '';
     damageDescription = '';
 
     setState(() {});
@@ -232,6 +170,7 @@ class _AutobodyState extends State<Autobody> {
       resizeToAvoidBottomInset: false,
       body: Builder(builder: (BuildContext context) {
         var orientation = MediaQuery.of(context).orientation;
+
         return Padding(
           padding: const EdgeInsets.all(10.0),
           child: Flex(
@@ -261,7 +200,7 @@ class _AutobodyState extends State<Autobody> {
                       Expanded(
                         child: ScrollablePositionedList.builder(
                           itemScrollController: itemController,
-                          itemCount: listautoBodyParts.length,
+                          itemCount: listAutoBodyParts.length,
                           //shrinkWrap: true,
                           itemBuilder: (context, index) {
                             return Column(
@@ -275,7 +214,7 @@ class _AutobodyState extends State<Autobody> {
                                         padding: const EdgeInsets.fromLTRB(
                                             0, 8, 0, 8),
                                         child: Image.asset(
-                                          listautoBodyParts[index].imagePath!,
+                                          listAutoBodyParts[index].imagePath!,
                                           fit: BoxFit.fill,
                                           height: 230,
                                           width: 250,
@@ -283,7 +222,7 @@ class _AutobodyState extends State<Autobody> {
                                       ),
                                     ),
                                     onPressed: () {
-                                      selectedPart = listautoBodyParts[index];
+                                      selectedPart = listAutoBodyParts[index];
                                       chosenPart = selectedPart!.partName!;
                                       _navigateAndDisplaySelection(
                                           context, index);
@@ -415,29 +354,14 @@ class _AutobodyState extends State<Autobody> {
                                         creditCardUnit = 0;
                                         unitController =
                                             TextEditingController();
-                                        gradeBodypart = '';
+                                        gradeBodyPart = '';
                                         damageDescription = '';
                                         ''; //first character of the string
                                       });
                                     },
-                                    items: [
-                                      'Burn',
-                                      'Crease',
-                                      'Dent',
-                                      'Bent',
-                                      'Finish',
-                                      'Gouge',
-                                      'Hail',
-                                      'Rip_Crack',
-                                      'Buckle',
-                                      'Lip',
-                                      'Parking Lot Dings',
-                                      'Rust on Surface',
-                                      'Scratch-Surface Only',
-                                      'Paint Problem',
-                                      '*Not Specified',
-                                    ].map<DropdownMenuItem<String>>(
-                                        (String value) {
+                                    items: listDamageType
+                                        .map<DropdownMenuItem<String>>(
+                                            (String value) {
                                       return DropdownMenuItem<String>(
                                         value: value,
                                         child: Text(
@@ -483,7 +407,7 @@ class _AutobodyState extends State<Autobody> {
                                     //onSubmitted: submitData,
                                     onTap: () {
                                       unitController.clear();
-                                      gradeBodypart = '';
+                                      gradeBodyPart = '';
                                       damageDescription = '';
                                     },
                                     onChanged: submitData,
@@ -528,11 +452,11 @@ class _AutobodyState extends State<Autobody> {
                                     fontWeight: FontWeight.bold,
                                     fontSize: 15,
                                   )),
-                              Text(gradeBodypart,
+                              Text(gradeBodyPart,
                                   style: TextStyle(
-                                    color: (gradeBodypart == 'A')
+                                    color: (gradeBodyPart == 'A')
                                         ? Colors.green
-                                        : (gradeBodypart == 'B'
+                                        : (gradeBodyPart == 'B'
                                             ? Colors.lightGreen
                                             : Colors.amber),
                                     fontWeight: FontWeight.bold,

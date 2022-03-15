@@ -42,6 +42,11 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
-	<true/>
+    <true/>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>https://www.a-r-a.org/uploads/1/2/0/8/120899140/ara-standard_and_codes.pdf</string>
+    </array>
 </dict>
+
 </plist>

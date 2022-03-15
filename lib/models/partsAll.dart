@@ -1,17 +1,191 @@
-import 'package:flutter/material.dart';
-import 'package:parts_grading/widgets/mechanical.dart';
-import 'package:parts_grading/widgets/autobody.dart';
-import 'package:parts_grading/widgets/miscPartGrading.dart';
+import 'autoBodyPart.dart';
 
-class PartCodes extends StatefulWidget {
-  @override
-  _PartCodesState createState() => _PartCodesState();
-}
+class PartsAll {
+  List<AutoBodyPart> damageLocationImages = [
+    AutoBodyPart(
+        partCode: '100',
+        imagePath: 'assets/images/' + 'front_clip' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        partName: 'Front Clip'),
+    AutoBodyPart(
+        partCode: '109',
+        imagePath: 'assets/images/' + 'radiator_support_cut' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        partName: 'Radiator Support/Cut'),
+    AutoBodyPart(
+        partCode: '1041',
+        imagePath: 'assets/images/' + 'grille1' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7],
+        partName: 'Grille 1'),
+    AutoBodyPart(
+        partCode: '1042',
+        imagePath: 'assets/images/' + 'grille2' + '_ic.png',
+        numberOfdamageLocations: [3, 4, 7], // 3, 4 or 7
+        partName: 'Grille 2'),
+    AutoBodyPart(
+        partCode: '105',
+        imagePath: 'assets/images/' + 'front_bumper_header' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7],
+        partName: 'Front Bumper & Header'),
+    AutoBodyPart(
+        partCode: '190',
+        imagePath: 'assets/images/' + 'rear_bumper_end_panel' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6],
+        partName: 'Rear Bumper & End Panel'),
+    AutoBodyPart(
+        partCode: '117',
+        imagePath: 'assets/images/' + 'hood' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        partName: 'Hood'),
+    AutoBodyPart(
+        partCode: '110',
+        imagePath: 'assets/images/' + 'fender' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7],
+        partName: 'Fender'),
+    AutoBodyPart(
+        partCode: '120',
+        imagePath: 'assets/images/' + 'front_door' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8],
+        partName: 'Front Door'),
+    AutoBodyPart(
+        partCode: '140',
+        imagePath: 'assets/images/' + 'back_door' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8],
+        partName: 'Back Door'),
+    AutoBodyPart(
+        partCode: '1401',
+        imagePath: 'assets/images/' + 'rear_door' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8],
+        partName: 'Rear Door'),
+    AutoBodyPart(
+        partCode: '130',
+        imagePath: 'assets/images/' + 'rear_split_door' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8],
+        partName: 'Rear Split Door'),
+    AutoBodyPart(
+        partCode: '1601',
+        imagePath: 'assets/images/' + '2_dr_quarter' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8],
+        partName: '2-Dr Quarter'),
+    AutoBodyPart(
+        partCode: '160',
+        imagePath: 'assets/images/' + '4_dr_quarter' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8],
+        partName: '4-Dr Quarter'),
+    AutoBodyPart(
+        partCode: '1602',
+        imagePath: 'assets/images/' + 'suv_quarter_panel_2_dr' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8],
+        partName: 'SUV Quarter Panel (2 Door)'),
+    AutoBodyPart(
+        partCode: '1603',
+        imagePath: 'assets/images/' + 'suv_quarter_panel_4_dr' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8],
+        partName: 'SUV Quarter Panel (4 Door)'),
+    AutoBodyPart(
+        partCode: '194',
+        imagePath: 'assets/images/' + 'pickup_truck_bedside' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        partName: 'Pickup Truck Bedside'),
+    AutoBodyPart(
+        partCode: '155',
+        imagePath: 'assets/images/' + 'pickup_truck_bed' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        partName: 'Pickup Truck Bed'),
+    AutoBodyPart(
+        partCode: '170',
+        imagePath: 'assets/images/' + 'tailgate' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        partName: 'tailgate 9'),
+    AutoBodyPart(
+        partCode: '152',
+        imagePath: 'assets/images/' + 'roof' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        partName: 'roof'),
+    AutoBodyPart(
+        partCode: '1701',
+        imagePath: 'assets/images/' + 'deck_lid' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7],
+        partName: 'Deck Lid'),
+    AutoBodyPart(
+        partCode: '194',
+        imagePath: 'assets/images/' + 'hatch' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7],
+        partName: 'Hatch'),
+    AutoBodyPart(
+        partCode: '1702',
+        imagePath: 'assets/images/' + 'tailgate_2' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7],
+        partName: 'Tailgate 7'),
+    AutoBodyPart(
+        partCode: '251',
+        imagePath: 'assets/images/' + 'dashboard' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        partName: 'Dashboard'),
+    AutoBodyPart(
+        partCode: '560',
+        imagePath: 'assets/images/' + 'wheel_wheel_cover' + '_ic.png',
+        numberOfdamageLocations: [1, 2, 3, 4],
+        partName: 'Wheel/Wheel Cover'),
+  ];
 
-class _PartCodesState extends State<PartCodes> {
-  var bodyPartTypesSortedNum;
+  final Map<String, String> imgFilesName = {
+    '100': 'front_clip',
+    '109': 'radiator_support_cut',
+    '1041': 'grille1',
+    '1042': 'grille2',
+    '105': 'front_bumper_header',
+    '190': 'rear_bumper_end_panel',
+    '117': 'hood',
+    '110': 'fender',
+    '120': 'front_door',
+    '140': 'back_door',
+    '1401': 'rear_door',
+    '130': 'rear_split_door',
+    '1601': '2_dr_quarter',
+    '160': '4_dr_quarter',
+    '1602': 'suv_quarter_panel_2_dr',
+    '1603': 'suv_quarter_panel_4_dr',
+    '194': 'pickup_truck_bedside',
+    '155': 'pickup_truck_bed',
+    '170': 'tailgate',
+    '152': 'roof',
+    '1701': 'deck_lid',
+    '1941': 'hatch',
+    '1702': 'tailgate_2',
+    '251': 'dashboard',
+    '560': 'wheel_wheel_cover'
+  };
+  Map<String, String> get listImgFilesName {
+    return imgFilesName;
+  }
 
-  static var bodyPartTypes = {
+  final List<String> damageType = [
+    'Burn',
+    'Crease',
+    'Dent',
+    'Bent',
+    'Finish',
+    'Gouge',
+    'Hail',
+    'Rip/Crack',
+    'Buckle',
+    'Lip',
+    'Parking Lot Dings',
+    'Rust on Surface',
+    'Scratch-Surface Only',
+    'Paint Problem',
+    '*Not Specified',
+  ];
+  List<String> get listDamageType {
+    return damageType;
+  }
+
+  List<AutoBodyPart> get listDamageLocationImages {
+    return damageLocationImages;
+  }
+
+  static var bodyParts = {
     '100': 'Front end Assembly',
     '102': 'Header Panel',
     '101': 'Front Bumper',
@@ -38,6 +212,8 @@ class _PartCodesState extends State<PartCodes> {
     '164': 'Cab Clip',
     '169': 'Spoiler, Rear',
     '170': 'Decklid/Tailgate',
+    '1701': 'deck_lid',
+    '1702': 'tailgate_2',
     '190': 'Bumper Assembly, Rear',
     '194': 'Tail Panel',
     '195': 'Tail Finish Panel',
@@ -45,10 +221,7 @@ class _PartCodesState extends State<PartCodes> {
     '198': 'Center Pillar',
     '311': 'Oil Pan',
   };
-
-  //var bodyPartTypesSortedNum = bodyPartTypes.toList().sort();
-
-  static var mechanicalPartTypes = {
+  static var mechanicalParts = {
     '118': 'Hood Hinge',
     '125': 'Door Windows Regulator, Front',
     '135': 'Door Window Regulator, Rear',
@@ -142,7 +315,28 @@ class _PartCodesState extends State<PartCodes> {
     '610': 'Coil',
   };
 
-  static var miscPartTypes = {
+  static var miscParts = [
+    {'253': 'Airbag'},
+    {'251': 'Dash Panel'},
+    {'270': 'Windshield Glass'},
+    {'275': 'Back Glass'},
+    {'277': 'Door Glass, Front'},
+    {'278': 'Door Glass, Rear'},
+    {'279': 'Door Vent Glass, Rear'},
+    {'280': 'Door Vent Glass, Front'},
+    {'284': 'Quarter Glass'},
+    {'288': 'Roof Glass'},
+    {'114': 'Headlamp Assembly'},
+    {'116': 'Front Lamp'},
+    {'166': 'Tail Lamp'},
+    {'168': 'Side Marker Lamps, Rear'},
+    {'176': 'High Mounted Stop Lamp'},
+    {'630': 'Headlamp Door/Cover'},
+    {'128': 'Side View Mirror'},
+    {'560': 'Wheel'},
+    {'570': 'Wheel Cover'},
+  ];
+  static var miscPartsList = {
     '253': 'Airbag',
     '251': 'Dash Panel',
     '270': 'Windshield Glass',
@@ -163,11 +357,6 @@ class _PartCodesState extends State<PartCodes> {
     '560': 'Wheel',
     '570': 'Wheel Cover',
   };
-//  static var listPartsAll = [
-//    ...bodyPartTypes,
-//    ...miscPartTypes,
-//    ...mechanicalPartTypes
-//  ];
 
   static var listPartsAll = [
     {'100': 'Front end Assembly'},
@@ -316,179 +505,4 @@ class _PartCodesState extends State<PartCodes> {
     {'560': 'Wheel'},
     {'570': 'Wheel Cover'}
   ];
-
-  var listPartsAllByCode;
-  var listPartsAllByName;
-
-  @override
-  Widget build(BuildContext context) {
-    // listPartsAll = [...bodyPartTypes, ...miscPartTypes, ...mechanicalPartTypes ];
-    // listPartsAllByCode = listPartsAll;
-
-    // listPartsAllByCode.sort((a, b) => a.keys.first.toString()
-    //                                           .compareTo(b.keys.first.toString()));
-    // listPartsAll.sort((a, b) => a.values.first.toString()
-    //                                           .compareTo(b.values.first.toString()));
-
-    var selectedPart;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('List Part Types'),
-      ),
-      body: Builder(builder: (BuildContext context) {
-        var myAppBar = AppBar(
-          title: const Text('Miscellaneous Parts'),
-        );
-        var deviceHeight = MediaQuery.of(context).size.height;
-        var deviceWidth = MediaQuery.of(context).size.width;
-
-        return Center(
-          child: Container(
-            padding: const EdgeInsets.all(10.0),
-            width: deviceWidth,
-            height: deviceHeight,
-            child: Column(
-              //list parts
-              children: <Widget>[
-                SizedBox(
-                  height: deviceHeight / 10,
-                  child: Row(
-                      //sorting Buttons
-                      children: <Widget>[
-                        Flexible(
-                          flex: 1,
-                          fit: FlexFit.tight,
-                          child: ElevatedButton(
-                            style: TextButton.styleFrom(
-                              primary: Colors.yellowAccent,
-                              backgroundColor: Colors.black12,
-                            ),
-                            child: SizedBox(
-                              height: (deviceHeight -
-                                      myAppBar.preferredSize.height -
-                                      106) /
-                                  8,
-                              //width: 163.0,
-                              child: const Center(
-                                child: Text(
-                                  'Sort by Part Codes',
-                                ),
-                              ),
-                            ),
-                            onPressed: () {
-                              listPartsAll.sort((a, b) => a.keys.first
-                                  .toString()
-                                  .compareTo(b.keys.first.toString()));
-                              setState(() {});
-                            },
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 4,
-                        ),
-                        Flexible(
-                          flex: 1,
-                          fit: FlexFit.tight,
-                          child: ElevatedButton(
-                            style: TextButton.styleFrom(
-                              primary: Colors.amberAccent,
-                              backgroundColor: Colors.black12,
-                            ),
-                            child: Container(
-                              height: (deviceHeight -
-                                      myAppBar.preferredSize.height -
-                                      106) /
-                                  8,
-                              //width: 163.0,
-                              child: const Center(
-                                child: Text('Sort by Name'),
-                              ),
-                            ),
-                            onPressed: () {
-                              listPartsAll.sort((a, b) => a.values.first
-                                  .toString()
-                                  .compareTo(b.values.first.toString()));
-                              setState(() {});
-                            },
-                          ),
-                        ),
-                      ]),
-                ),
-                const SizedBox(height: 4.0),
-                Expanded(
-                  //Displays list all parts
-                  child: ListView.builder(
-                    itemCount: listPartsAll.length,
-                    itemBuilder: (BuildContext context, int index1) {
-                      return Column(
-                        children: <Widget>[
-                          ElevatedButton(
-                            child: SizedBox(
-                              height: (deviceHeight -
-                                      myAppBar.preferredSize.height -
-                                      106) /
-                                  8,
-                              width: deviceWidth - 10,
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  listPartsAll[index1].keys.first.toString() +
-                                      ' : ' +
-                                      listPartsAll[index1]
-                                          .values
-                                          .first
-                                          .toString(),
-                                  style: const TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            onPressed: () {
-                              selectedPart = listPartsAll[index1].keys.first;
-
-                              // var listPartsAll = [...bodyPartTypes, ...miscPartTypes, ...mechanicalPartTypes ];
-                              if (bodyPartTypes.containsKey(selectedPart)) {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => Autobody(
-                                      selectedPartCode: selectedPart.toString(),
-                                    ),
-                                  ),
-                                );
-                              } else if (mechanicalPartTypes
-                                  .containsKey(selectedPart)) {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => Mechanical(),
-                                  ),
-                                );
-                              } else if (miscPartTypes
-                                  .containsKey(selectedPart)) {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => MiscPartGrading(
-                                        selectedPart: selectedPart),
-                                  ),
-                                );
-                              }
-                            },
-                          ),
-                          const Divider(height: 4.0),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }),
-    );
-  }
 }

@@ -1,33 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:parts_grading/widgets/miscPartGrading.dart';
+import 'package:parts_grading/models/partsAll.dart';
 
 class Misc extends StatefulWidget {
+  const Misc({Key? key}) : super(key: key);
+
   @override
   _MiscState createState() => _MiscState();
 }
 
 class _MiscState extends State<Misc> {
-  static var miscPartTypes = [
-    {'253': 'Airbag'},
-    {'251': 'Dash Panel'},
-    {'270': 'Windshield Glass'},
-    {'275': 'Back Glass'},
-    {'277': 'Door Glass, Front'},
-    {'278': 'Door Glass, Rear'},
-    {'279': 'Door Vent Glass, Rear'},
-    {'280': 'Door Vent Glass, Front'},
-    {'284': 'Quarter Glass'},
-    {'288': 'Roof Glass'},
-    {'114': 'Headlamp Assembly'},
-    {'116': 'Front Lamp'},
-    {'166': 'Tail Lamp'},
-    {'168': 'Side Marker Lamps, Rear'},
-    {'176': 'High Mounted Stop Lamp'},
-    {'630': 'Headlamp Door/Cover'},
-    {'128': 'Side View Mirror'},
-    {'560': 'Wheel'},
-    {'570': 'Wheel Cover'},
-  ];
+  var miscPartTypes = PartsAll.miscParts;
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +52,10 @@ class _MiscState extends State<Misc> {
                                   10,
                               //width: 163.0,
                               child: const Center(
-                                child: Text(
-                                  'Sort by Part Codes',
+                                child: FittedBox(
+                                  child: Text(
+                                    'Sort by Part Codes',
+                                  ),
                                 ),
                               ),
                             ),
@@ -100,7 +85,8 @@ class _MiscState extends State<Misc> {
                                   10,
                               //width: 163.0,
                               child: const Center(
-                                child: Text('Sort by Name'),
+                                child: FittedBox(
+                                    child: Text('  Sort by Names   ')),
                               ),
                             ),
                             onPressed: () {
@@ -116,12 +102,12 @@ class _MiscState extends State<Misc> {
                 const SizedBox(height: 4.0),
                 Expanded(
                   child: ListView.builder(
-                    itemCount: miscPartTypes.length,
+                    itemCount: PartsAll.miscParts.length,
                     itemBuilder: (BuildContext context, int index1) {
                       return Column(
                         children: <Widget>[
                           ElevatedButton(
-                            child: Container(
+                            child: SizedBox(
                               height: (deviceHeight -
                                       myAppBar.preferredSize.height -
                                       106) /
@@ -129,23 +115,25 @@ class _MiscState extends State<Misc> {
                               width: deviceWidth - 10,
                               child: Align(
                                 alignment: Alignment.centerLeft,
-                                child: Text(
-                                  miscPartTypes[index1].keys.first.toString() +
-                                      ' : ' +
-                                      miscPartTypes[index1]
-                                          .values
-                                          .first
-                                          .toString(),
-                                  style: const TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
+                                child: FittedBox(
+                                  child: Text(
+                                    PartsAll.miscParts[index1].keys.first
+                                            .toString() +
+                                        ' : ' +
+                                        PartsAll.miscParts[index1].values.first
+                                            .toString(),
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                             onPressed: () {
-                              var selectedPart =
-                                  miscPartTypes[index1].keys.first.toString();
+                              var selectedPart = PartsAll
+                                  .miscParts[index1].keys.first
+                                  .toString();
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(

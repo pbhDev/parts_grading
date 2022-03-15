@@ -1,278 +1,22 @@
 import 'package:flutter/material.dart';
 import 'dart:core';
 import 'package:group_button/group_button.dart';
+import '../Controllers/gradeMISC.dart';
 
 class MiscPartGrading extends StatefulWidget {
   String? selectedPart = '';
   MiscPartGrading({Key? key, this.selectedPart}) : super(key: key);
-  //MiscPartGrading({Key? key, this.selectedPart}) : super(key: key);
 
   @override
   _MiscPartGradingState createState() => _MiscPartGradingState();
 }
 
 class _MiscPartGradingState extends State<MiscPartGrading> {
-  Object redrawObject = Object();
-  //Key? get key => ValueKey<Object>(redrawObject);
-  static var miscPartTypes = {
-    '253': 'Airbag',
-    '251': 'Dash Panel',
-    '270': 'Windshield Glass',
-    '275': 'Back Glass',
-    '277': 'Door Glass, Front',
-    '278': 'Door Glass, Rear',
-    '279': 'Door Vent Glass, Rear',
-    '280': 'Door Vent Glass, Front',
-    '284': 'Quarter Glass',
-    '288': 'Roof Glass',
-    '114': 'Headlamp Assembly',
-    '116': 'Front Lamp',
-    '166': 'Tail Lamp',
-    '168': 'Side Marker Lamps, Rear',
-    '176': 'High Mounted Stop Lamp',
-    '630': 'Headlamp Door/Cover',
-    '128': 'Side View Mirror',
-    '560': 'Wheel',
-    '570': 'Wheel Cover'
-  };
-
-  String airbagGrading() {
-    return 'Airbag grading NOT available at this time';
-  }
-
-  String glassGrading() {
-    String? grade = "";
-
-    return grade;
-  }
-
-  var glassQuestions = [
-    {
-      'YES or NO : The  glass is not cloudy,' +
-          ' pitted, broken, cracked, or scratched, all included electronics are functional' +
-          'and all permanently attached mounting hardware is intact and undamaged?': 'Yes'
-    },
-    {
-      'YES or NO : The glass is not broken or cracked, but may contain imperfections?':
-          'Yes'
-    },
-  ];
-
-  String lightsGrading() {
-    String? grade = "";
-    return grade;
-  }
-
-  var lightsQuestions = [
-    {
-      'YES or NO : The light is not cloudy, not pitted, not broken, not cracked or scratched, and  all seals and tabs are intact(undamaged)?':
-          'Yes'
-    },
-    {
-      'YES or NO : The light contains only has cosmetic imperfections, it is not cloudy, pitted, broken, cracked or scratched, all seals and tabs are intact(undamaged) ?':
-          'Yes'
-    },
-    {'Is the light functional?': 'Yes'}
-  ];
-
-  String mirrorsGrading() {
-    String? grade = "";
-    return grade;
-  }
-
-  var mirrorsQuestions = [
-    {
-      'Are all these conditions met: the glass is not cloudy, pitted, broken, cracked or Scratched, ' +
-              'all included electronics, mechanical components are functional,' +
-              ' all permanently attached mounting hardware are intact and undamaged?':
-          'Yes'
-    },
-    {
-      'Does the mirror meet all the previous requirements but has scratches on painted surface only':
-          'Yes'
-    },
-    {'Is the mirror functional?': 'Yes'}
-  ];
-
-  String cosmeticPartsGrading() {
-    String? grade = "";
-    return grade;
-  }
-
-  var cosmeticPartsQuestions = [
-    {'Is the part clean, undamaged without any visual imperfection': 'Yes'},
-    {
-      ' Is the part structurally undamaged but may contain minor imperfections.':
-          'Yes'
-    },
-    {'is the part functional?': 'Yes'},
-  ];
-
-  String seatsGrading() {
-    String? grade = "";
-    return grade;
-  }
-
-  var seatsQuestions = [
-    {'is the seat clean and undamaged with no visual imperfection ?': 'Yes'},
-    {
-      'Is the seat structurally undamaged but contains minor imperfections':
-          'Yes'
-    },
-    {'is the seat functional?': 'Yes'},
-  ];
-
-  String wheelGrading() {
-    String? grade = "";
-    return grade;
-  }
-
-  var wheelQuestions = [];
-
-  bool valueSelected = false;
-  String _picked = 'N/A';
-  int trueOrFlase = -1; // true=1, false =0, n/a = -1
-  String grade = "N/A";
-  var listQuestions;
-  String question = "";
-  int lengthListQuestions = 0;
-  String typeOfQuestions = "";
-  var answers = [0, 0, 0, 0];
-  void questionSelector(String partCode) {
-    if (partCode == '270' ||
-        partCode == '275' ||
-        partCode == '277' ||
-        partCode == '278' ||
-        partCode == '279' ||
-        partCode == '280' ||
-        partCode == '284' ||
-        partCode == '288') {
-      listQuestions = glassQuestions;
-      lengthListQuestions = listQuestions.length;
-      typeOfQuestions = 'glassQ';
-    }
-
-    if (partCode == '114' ||
-        partCode == '116' ||
-        partCode == '166' ||
-        partCode == '168' ||
-        partCode == '176' ||
-        partCode == '630') {
-      listQuestions = lightsQuestions;
-      lengthListQuestions = listQuestions.length;
-      typeOfQuestions = 'lightsQ';
-    }
-    if (partCode == '128') {
-      listQuestions = mirrorsQuestions;
-      lengthListQuestions = listQuestions.length;
-      typeOfQuestions = 'mirrorQ';
-    }
-    if (partCode == '560' || partCode == '570') {
-      listQuestions = wheelQuestions;
-      lengthListQuestions = listQuestions.length;
-      typeOfQuestions = 'wheelQ';
-    }
-    if (partCode == '251') {
-      listQuestions = cosmeticPartsQuestions;
-      lengthListQuestions = listQuestions.length;
-      typeOfQuestions = 'cosmeticQ';
-    }
-    if (partCode == '253') {
-      listQuestions = [
-        {'No Airbag grading at this time': 'No'}
-      ];
-      lengthListQuestions = listQuestions.length;
-      typeOfQuestions = 'AirbagQ';
-    }
-  }
-
-  int indexQ = 0;
-  int counter = 0;
-  void gradingParts() {
-    switch (typeOfQuestions) {
-      case 'glassQ':
-        {
-          if (answers[0] == 1) {
-            grade = 'Grade A';
-            //indexQ = listQuestions.length-1;
-          } else if (answers[0] == 0 && (answers[1] == 1)) {
-            grade = 'Grade C';
-          } else {
-            grade =
-                "Warning: The part is not functional. Check the ARA Grading Manual";
-          }
-        }
-        break;
-
-      case 'lightsQ':
-        {
-          if (answers[0] == 1) {
-            grade = 'Grade A';
-            print(grade);
-          } else if (answers[1] == 1) {
-            grade = 'Grade B';
-          } else if (answers[2] == 1) {
-            grade = 'Grade C';
-          } else {
-            grade =
-                'Warning: The part is not functional. Check the ARA Grading Manual';
-          }
-        }
-        break;
-
-      case 'mirrorQ':
-        {
-          if (answers[0] == 1) {
-            grade = 'Grade A';
-          } else if (answers[0] == 0 && answers[1] == 1) {
-            grade = 'Grade B';
-          } else if ((answers[0] == 0 && answers[1] == 0 && answers[2] == 1)) {
-            grade = 'Grade C';
-          } else {
-            grade =
-                'Warning: The part is not functional. Check the ARA Grading Manual';
-          }
-        }
-        break;
-
-      case 'cosmeticQ':
-        {
-          if (answers[0] == 1) {
-            grade = 'Grade A';
-          } else if (answers[1] == 1) {
-            grade = 'Grade B';
-          } else if ((answers[2] == 1)) {
-            grade = 'Grade C';
-          } else {
-            grade =
-                'Warning: The part is not functional. Check the ARA Grading Manual';
-          }
-        }
-        break;
-
-      case 'seatsQ':
-        {
-          if (answers[0] == 1) {
-            grade = 'Grade A';
-          } else if (answers[1] == 1) {
-            grade = 'Grade B';
-          } else if ((answers[2] == 1)) {
-            grade = 'Grade C';
-          } else {
-            grade =
-                'Warning: The part is not functional. Check the ARA Grading Manual';
-          }
-        }
-        break;
-      default:
-        {}
-        break;
-    }
-  }
+  static var gradeMiscPart = GradeMISC();
 
   @override
   Widget build(BuildContext context) {
-    questionSelector(
+    gradeMiscPart.questionSelector(
       widget.selectedPart!,
     );
 
@@ -293,11 +37,11 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
     }
 
     myTextScale();
-    _picked = 'N/A';
+    gradeMiscPart.picked = 'N/A';
 
     Color gradeColor() {
       Color? myColor;
-      switch (grade) {
+      switch (gradeMiscPart.grade) {
         case 'Grade A':
           myColor = Colors.green;
           break;
@@ -348,7 +92,7 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
                         child: Text(
                           widget.selectedPart! +
                               ' : ' +
-                              miscPartTypes[widget.selectedPart]!,
+                              GradeMISC.miscParts[widget.selectedPart]!,
                           //widget.selectedPart!.values.first.toString(),
                           style: const TextStyle(
                             fontSize: 20,
@@ -360,7 +104,9 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
                     Column(
                       children: <Widget>[
                         Text(
-                          listQuestions[indexQ].keys.first.toString(),
+                          gradeMiscPart
+                              .listQuestions[gradeMiscPart.indexQ].keys.first
+                              .toString(),
                           style: TextStyle(
                             fontSize: 6 * devicePixelRatio,
                             fontWeight: FontWeight.bold,
@@ -372,33 +118,35 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
                       height: 20,
                     ),
                     Container(
-                      key: ValueKey<int>(counter),
+                      key: ValueKey<int>(gradeMiscPart.counter),
                       child: GroupButton.radio(
                         direction: Axis.horizontal,
                         buttons: const ['YES', 'NO'],
                         onSelected: (i) => setState(() {
                           switch (i) {
                             case 0:
-                              _picked = 'Yes';
+                              gradeMiscPart.picked = 'Yes';
 
                               break;
                             case 1:
-                              _picked = 'No';
+                              gradeMiscPart.picked = 'No';
                               break;
                             default:
-                              _picked = 'N/A';
+                              gradeMiscPart.picked = 'N/A';
                               break;
                           }
-                          grade = 'N/A';
-                          if (_picked ==
-                              listQuestions[indexQ].values.first.toString()) {
-                            trueOrFlase++;
-                            answers[indexQ] = 1;
+                          gradeMiscPart.grade = 'N/A';
+                          if (gradeMiscPart.picked ==
+                              gradeMiscPart.listQuestions[gradeMiscPart.indexQ]
+                                  .values.first
+                                  .toString()) {
+                            gradeMiscPart.trueOrFlase++;
+                            gradeMiscPart.answers[gradeMiscPart.indexQ] = 1;
                           } else {
-                            answers[indexQ] = 0;
+                            gradeMiscPart.answers[gradeMiscPart.indexQ] = 0;
                           }
 
-                          if (_picked == 'N/A') {}
+                          if (gradeMiscPart.picked == 'N/A') {}
                         }),
                       ),
                     ),
@@ -430,9 +178,9 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
                               ),
                             ),
                             onPressed: () {
-                              if (indexQ > 0) {
-                                indexQ--;
-                                answers[indexQ] = 0;
+                              if (gradeMiscPart.indexQ > 0) {
+                                gradeMiscPart.indexQ--;
+                                gradeMiscPart.answers[gradeMiscPart.indexQ] = 0;
                               }
 
                               setState(() {});
@@ -453,20 +201,22 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
                               )),
                             ),
                             onPressed: () {
-                              int currentIndex = indexQ;
+                              int currentIndex = gradeMiscPart.indexQ;
                               //if answer yields 0 in value and the list of
                               //question is not exhausted then move to next
-                              if (answers[indexQ] == 0 &&
-                                  indexQ < listQuestions.length - 1) {
+                              if (gradeMiscPart.answers[gradeMiscPart.indexQ] ==
+                                      0 &&
+                                  gradeMiscPart.indexQ <
+                                      gradeMiscPart.listQuestions.length - 1) {
                                 // gradingParts(indexQ);
-                                indexQ++;
-                                _picked = 'N/A';
-                                counter++;
+                                gradeMiscPart.indexQ++;
+                                gradeMiscPart.picked = 'N/A';
+                                gradeMiscPart.counter++;
                               }
-                              if (currentIndex == indexQ) {
+                              if (currentIndex == gradeMiscPart.indexQ) {
                                 //if button pressed doesn't update indexQ
                                 // then issue the grade
-                                gradingParts();
+                                gradeMiscPart.gradingParts();
                               }
 
                               setState(() {});
@@ -496,7 +246,7 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
                           child: Align(
                             alignment: Alignment.center,
                             child: Text(
-                              grade,
+                              gradeMiscPart.grade,
                               style: TextStyle(
                                 fontSize: 7 * devicePixelRatio,
                                 fontWeight: FontWeight.bold,
@@ -520,11 +270,11 @@ class _MiscPartGradingState extends State<MiscPartGrading> {
                             ),
                           ),
                           onPressed: () {
-                            indexQ = 0;
-                            _picked = 'N/A';
-                            grade = 'N/A';
+                            gradeMiscPart.indexQ = 0;
+                            gradeMiscPart.picked = 'N/A';
+                            gradeMiscPart.grade = 'N/A';
                             setState(() {
-                              counter++;
+                              gradeMiscPart.counter++;
                             });
                           },
                         ),

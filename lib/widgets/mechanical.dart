@@ -1,28 +1,18 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:parts_grading/gradeController/gradeMCH.dart';
-import 'package:parts_grading/widgets/gradedPartsList.dart';
-import 'package:parts_grading/widgets/newPartDialog.dart';
+import 'package:parts_grading/Controllers/gradeMCH.dart';
+import 'package:parts_grading/Controllers/launchURL.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/mechanicalPart.dart';
+
 class Mechanical extends StatefulWidget {
+  const Mechanical({Key? key}) : super(key: key);
+
   @override
   _MechanicalState createState() => _MechanicalState();
 }
 
 class _MechanicalState extends State<Mechanical> {
-//  List<GradeMCH> newGradedList = [
-//    GradeMCH(mileage: 53000, year: 2015),
-//    GradeMCH(year: 2003, mileage: 93000),
-//    GradeMCH(mileage: 53000, year: 2015),
-//    GradeMCH(year: 2003, mileage: 93000),
-//    GradeMCH(mileage: 53000, year: 2015),
-//    GradeMCH(year: 2003, mileage: 93000),
-//    GradeMCH(mileage: 53000, year: 2015),
-//    GradeMCH(year: 2003, mileage: 93000),
-//    GradeMCH(mileage: 53000, year: 2015),
-//    GradeMCH(year: 2003, mileage: 93008),
-//  ];
   List<GradeMCH> newGradedList = [];
   List<double> newGradedListMileage = [];
   List<int> newGradedListYear = [];
@@ -38,35 +28,28 @@ class _MechanicalState extends State<Mechanical> {
       DateTime.now().year - 1921, (i) => (1921 + i + 1).toString());
 
   void _addGradedPartToList(double xMileage, int xYear) {
-    final newPart = GradeMCH(year: xYear, mileage: xMileage);
+    //this returns a graded part
+    final newPart = GradeMCH(MechanicalPart(year: xYear, mileage: xMileage));
     setState(() {
       newGradedList.add(newPart);
-      //GradedPartsList(newGradedList);
     });
   }
 
   Future<void> _savePartsToSharedPrefs(
       List<String> listMileageString, List<String> listYearString) async {
     final prefs = await SharedPreferences.getInstance();
-    //final numArticles = prefs.getInt('numArticles');
+
     prefs.setStringList("listMileage", listMileageString);
     prefs.setStringList("listYear", listYearString);
-
-//        return listSettings;
-//      }
   }
 
   Future<void> _getPartsFromSharedPrefs() async {
     final prefs = await SharedPreferences.getInstance();
-    //final numArticles = prefs.getInt('numArticles');
+
     listMileageString = prefs.getStringList("listMileage") ?? [];
     listYearString = prefs.getStringList("listYear") ?? [];
-//      if(listSettingsFromSharedPref==null){
-//        return listSettings;
-//      }
-    if (listMileageString.isNotEmpty && listYearString.isNotEmpty) {
-      // newGradedList =[];
 
+    if (listMileageString.isNotEmpty && listYearString.isNotEmpty) {
       for (int i = 0; i < listMileageString.length; i++) {
         _addGradedPartToList(
             double.parse(listMileageString[i]), int.parse(listYearString[i]));
@@ -86,7 +69,6 @@ class _MechanicalState extends State<Mechanical> {
       listMileageString.add(mileageController.text.toString());
       listYearString.add(dropdownValue.toString());
       _savePartsToSharedPrefs(listMileageString, listYearString);
-      //_getNumArticlesFromSharedPrefs();
 
       _addGradedPartToList(
           double.parse(mileageController.text), int.parse(dropdownValue));
@@ -142,214 +124,223 @@ class _MechanicalState extends State<Mechanical> {
               direction: orientation == Orientation.portrait
                   ? Axis.vertical
                   : Axis.horizontal,
-              mainAxisSize: MainAxisSize.max,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                // NewPartDialog(_addGradedPartToList),
-
-                Flexible(
-                  flex: 2,
+                SizedBox(
+                  width: orientation == Orientation.portrait
+                      ? deviceWidth
+                      : deviceWidth / 2,
+                  height: orientation == Orientation.portrait
+                      ? (deviceHeight - AppBar().preferredSize.height) * 0.50
+                      : (deviceHeight - AppBar().preferredSize.height),
                   child: Container(
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.green, width: 2),
                     ),
-                    padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+                    padding: const EdgeInsets.fromLTRB(32, 4, 8, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
-                        SizedBox(
-                          width: deviceWidth / 2,
+                        Flexible(
+                          flex: 1,
+                          //width: deviceWidth / 2,
                           child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: <Widget>[
-                                const Flexible(
-                                  flex: 1,
-                                  child: Text('Year'),
-                                ),
-                                Flexible(
-                                  flex: 1,
-                                  child: SizedBox(
-                                    width: (deviceWidth / 3),
-                                    child: DropdownButton<String>(
-                                      value: dropdownValue,
-                                      icon: Icon(Icons.arrow_downward),
-                                      iconSize: 24,
-                                      elevation: 8,
-                                      style: const TextStyle(
-                                        color: Colors.deepPurple,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                      ),
-                                      underline: Container(
-                                        height: 1,
-                                        color: Colors.deepPurpleAccent,
-                                      ),
-                                      onChanged: (String? newValue) {
-                                        setState(() {
-                                          dropdownValue = newValue!;
-                                        });
-                                      },
-                                      items: [...listYear.reversed] //create
-                                          .map<DropdownMenuItem<String>>(
-                                              (String value) {
-                                        return DropdownMenuItem<String>(
-                                          value: value,
-                                          child: Text(
-                                            value,
-                                            style: const TextStyle(
-                                              color: Colors.deepPurple,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 16,
-                                            ),
-                                          ),
-                                        );
-                                      }).toList(),
+                                SizedBox(
+                                  width: 150,
+                                  child: DropdownButton<String>(
+                                    value: dropdownValue,
+                                    icon: const Icon(Icons.arrow_downward),
+                                    iconSize: 24,
+                                    elevation: 8,
+                                    style: const TextStyle(
+                                      color: Colors.deepPurple,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
                                     ),
+                                    underline: Container(
+                                      height: 1,
+                                      color: Colors.deepPurpleAccent,
+                                    ),
+                                    onChanged: (String? newValue) {
+                                      setState(() {
+                                        dropdownValue = newValue!;
+                                      });
+                                    },
+                                    items: [...listYear.reversed] //create
+                                        .map<DropdownMenuItem<String>>(
+                                            (String value) {
+                                      return DropdownMenuItem<String>(
+                                        value: value,
+                                        child: Text(
+                                          value,
+                                          style: const TextStyle(
+                                            color: Colors.deepPurple,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                      );
+                                    }).toList(),
                                   ),
                                 ),
+                                const SizedBox(
+                                  width: 4,
+                                ),
+                                const Text('Year'),
                               ]),
                         ),
-                        SizedBox(
-                          width: deviceWidth / 2,
+                        Flexible(
+                          flex: 1,
+                          //width: deviceWidth / 2,
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: <Widget>[
-                              Flexible(
-                                flex: 1,
-                                child: Container(
-                                  child: const Text('Mileage'),
+                              SizedBox(
+                                width: 150,
+                                child: TextField(
+                                  onSubmitted: runGrade,
+                                  maxLength: 7,
+                                  keyboardType: TextInputType.number,
+                                  controller: mileageController,
                                 ),
                               ),
-                              Flexible(
-                                flex: 1,
-                                child: Container(
-                                  width: (deviceWidth / 3),
-                                  child: TextField(
-                                    onSubmitted: runGrade,
-
-                                    maxLength: 7,
-                                    keyboardType: TextInputType.number,
-                                    //decoration: InputDecoration(labelText: 'Click'),
-
-                                    controller: mileageController,
-                                    // onChanged: (String val) => amountInput = val,
-                                  ),
-                                ),
+                              const SizedBox(
+                                width: 4,
                               ),
+                              const Text('Mileage'),
                             ],
                           ),
                         ),
-                        TextButton(
-                          //color: Colors.blue,
-                          style: TextButton.styleFrom(primary: Colors.blue),
-                          child: const Text("Grade"),
-                          onPressed: () {
-                            runGrade('void');
-                          },
+                        Flexible(
+                          flex: 1,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 40),
+                            child: TextButton(
+                              //color: Colors.blue,
+                              style:
+                                  TextButton.styleFrom(primary: Colors.green),
+                              child: const Text("Grade"),
+                              onPressed: () {
+                                runGrade('void');
+                              },
+                            ),
+                          ),
                         ),
-                        Align(
-                          alignment: Alignment.bottomRight,
-                          child: TextButton(
-                            //color: Colors.blue,
-                            style: TextButton.styleFrom(primary: Colors.blue),
-                            child: const Text(
-                              "Reset List",
-                              style: TextStyle(
-                                color: Colors.lightGreen,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                        Flexible(
+                          flex: 1,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 40),
+                            child: Align(
+                              alignment: Alignment.bottomRight,
+                              child: TextButton(
+                                //color: Colors.blue,
+                                style:
+                                    TextButton.styleFrom(primary: Colors.blue),
+                                child: const Text(
+                                  "Reset List",
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                                onPressed: () {
+                                  listMileageString.clear();
+                                  listYearString.clear();
+                                  newGradedList.clear();
+                                  _savePartsToSharedPrefs(
+                                      listMileageString, listYearString);
+                                  setState(() {
+                                    resetList = !resetList;
+                                  });
+                                },
                               ),
                             ),
-                            onPressed: () {
-                              listMileageString.clear();
-                              listYearString.clear();
-                              newGradedList.clear();
-                              _savePartsToSharedPrefs(
-                                  listMileageString, listYearString);
-                              setState(() {
-                                resetList = !resetList;
-                              });
-                            },
+                          ),
+                        ),
+                        Flexible(
+                          flex: 1,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 40),
+                            child: const Align(
+                              alignment: Alignment.bottomCenter,
+                              child: LaunchMyURL(),
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
                 ),
-
-                //GradedPartsList(newGradedList),
-
-                Flexible(
-                    flex: 2,
-                    //height: 400,
+                Expanded(
                     child: ListView.builder(
-                      key: ValueKey<bool>(resetList),
-                      reverse: true,
-                      controller: _scrollController,
-                      itemBuilder: (ctx, index) {
-                        return Card(
-                          //item in the list
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
+                  key: ValueKey<bool>(resetList),
+                  reverse: true,
+                  controller: _scrollController,
+                  itemBuilder: (ctx, index) {
+                    return Card(
+                      //item in the list
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: <Widget>[
+                          Container(
+                            // box containing the new grade
+                            margin: const EdgeInsets.symmetric(
+                                vertical: 10, horizontal: 10),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.black, width: 2),
+                            ),
+                            padding: const EdgeInsets.all(10),
+                            child: Text(
+                              newGradedList[index].gradePart, //grade A, B or C
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                                color: newGradedList[index].gradePart == 'A'
+                                    ? Colors.green
+                                    : (newGradedList[index].gradePart == 'B'
+                                        ? Colors.lightGreen
+                                        : Colors.amber),
+                              ),
+                            ),
+                          ),
+                          Column(
+                            //align vertically, details about the grade
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              Container(
-                                // box containing the new grade
-                                margin: const EdgeInsets.symmetric(
-                                    vertical: 10, horizontal: 10),
-                                decoration: BoxDecoration(
-                                  border:
-                                      Border.all(color: Colors.black, width: 2),
-                                ),
-                                padding: EdgeInsets.all(10),
-                                child: Text(
-                                  newGradedList[index]
-                                      .gradePart, //grade A, B or C
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 20,
-                                    color: newGradedList[index].gradePart == 'A'
-                                        ? Colors.green
-                                        : (newGradedList[index].gradePart == 'B'
-                                            ? Colors.lightGreen
-                                            : Colors.amber),
-                                  ),
+                              Text(
+                                newGradedList[index].year.toString() +
+                                    ',  ' +
+                                    newGradedList[index].mileage.toString() +
+                                    ' miles', //year model
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.normal,
+                                  fontSize: 16,
+                                  color: Colors.black,
                                 ),
                               ),
-                              Column(
-                                //align vertically, details about the grade
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    newGradedList[index].year.toString() +
-                                        ',  ' +
-                                        newGradedList[index]
-                                            .mileage
-                                            .toString() +
-                                        ' miles', //year model
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.normal,
-                                      fontSize: 16,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                  Text(
-                                    newGradedList[index]
-                                        .reasonForGrade, //reason for grade
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.normal,
-                                      fontSize: 16,
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                ],
-                              )
+                              Text(
+                                newGradedList[index]
+                                    .reasonForGrade, //reason for grade
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.normal,
+                                  fontSize: 16,
+                                  color: Colors.grey,
+                                ),
+                              ),
                             ],
-                          ),
-                        );
-                      },
-                      itemCount: newGradedList.length,
-                    )),
+                          )
+                        ],
+                      ),
+                    );
+                  },
+                  itemCount: newGradedList.length,
+                )),
               ],
             );
           },
